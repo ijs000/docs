@@ -1,0 +1,89 @@
+{
+  "$schema": "https://mintlify.com/docs.json",
+  "theme": "almond",
+  "name": "Proximate",
+  "description": "Proximate brings your app notifications and custom alerts right next to your cursor, keeping you informed without breaking your focus.",
+  "colors": {
+    "primary": "#3177a6",
+    "light": "#747474",
+    "dark": "#e2e3e3"
+  },
+  "favicon": "https://media.brand.dev/f13c6fa0-58b7-45fb-a52b-98731ec04ce2.png",
+  "icons": {
+    "library": "lucide"
+  },
+  "styling": {
+    "eyebrows": "breadcrumbs"
+  },
+  "contextual": {
+    "options": ["copy", "view", "assistant", "mcp", "add-mcp"]
+  },
+  "navigation": {
+    "global": {
+      "anchors": [
+        {
+          "anchor": "Home",
+          "icon": "house",
+          "href": "/"
+        },
+        {
+          "anchor": "Support",
+          "icon": "life-buoy",
+          "href": "mailto:support@getproximate.app"
+        }
+      ]
+    },
+    "directory": "card",
+    "groups": [
+      {
+        "group": "Get Started",
+        "icon": "rocket",
+        "expanded": true,
+        "pages": [
+          "introduction",
+          "granting-macos-permissions",
+          "selecting-apps"
+        ]
+      },
+      {
+        "group": "Advanced Integrations",
+        "icon": "webhook",
+        "expanded": true,
+        "pages": [
+          "advanced-integrations/overview",
+          "advanced-integrations/setup",
+          "advanced-integrations/claude-code-example",
+          "advanced-integrations/troubleshooting"
+        ]
+      },
+      {
+        "group": "Reference",
+        "icon": "book-open",
+        "expanded": true,
+        "pages": [
+          "reference/menu-bar-icons",
+          "reference/update-notifications"
+        ]
+      },
+      {
+        "group": "Billing",
+        "icon": "credit-card",
+        "expanded": true,
+        "pages": [
+          "billing/manage-subscription"
+        ]
+      }
+    ]
+  },
+  "navbar": {
+    "links": [],
+    "primary": {
+      "type": "button",
+      "label": "Get Proximate",
+      "href": "https://getproximate.app"
+    }
+  },
+  "footer": {
+    "socials": {}
+  }
+}

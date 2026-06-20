@@ -1,0 +1,64 @@
+---
+title: "Proximate: App Notification Badges Next to Your Cursor"
+sidebarTitle: "Introduction"
+description: "Proximate shows app notification badges and custom alerts right next to your mouse cursor on macOS and Windows, so you stay informed without losing focus."
+---
+
+Proximate keeps you informed without pulling your attention away from your work. Instead of forcing you to glance at the menu bar or taskbar, Proximate surfaces notification icons directly next to your mouse cursor — right where your eyes already are. Whether you're deep in a document, a terminal session, or a creative project, you'll catch every alert the moment it happens.
+
+## What Proximate Does
+
+Proximate sits quietly in the background and watches the apps you choose. When one of those apps has a new notification badge — an unread message count, a missed call indicator, a build failure flag — Proximate mirrors that badge as a small icon that floats beside your cursor. You stay in flow, and nothing slips through the cracks.
+
+- **macOS:** Proximate runs as a menu bar app and reads notification data via the macOS Accessibility API.
+- **Windows:** Proximate runs as a taskbar app and monitors your pinned and running applications for badge changes.
+
+<Tip>
+  You're always in control. Proximate only monitors the apps you explicitly add to your watch list — nothing is tracked without your permission.
+</Tip>
+
+## Two Ways to Use Proximate
+
+### Passive Monitoring
+
+For everyday apps — mail clients, messaging tools, calendar apps, CI dashboards — simply add them to your monitored apps list. Proximate handles the rest, detecting badge changes and displaying them near your cursor automatically.
+
+### Advanced Integrations
+
+For power users, Proximate also supports **Advanced Integrations** (hooks). These let you push custom alerts into Proximate from CLI tools, shell scripts, build pipelines, and AI agents. If you can run a command, you can surface its output as a cursor notification.
+
+<Note>
+  Advanced Integrations require no GUI interaction on the monitored side — they're designed for headless tools, automation workflows, and anything that doesn't have a native notification badge.
+</Note>
+
+## Pricing
+
+Proximate includes a **14-day free trial** so you can explore every feature before committing. After the trial period, a paid subscription is required to continue using the app. You can manage your subscription from within Proximate's Settings.
+
+## Get Started
+
+Ready to set up Proximate? Start by granting the required system permissions, then choose the apps you want to monitor.
+
+<CardGroup cols={2}>
+  <Card
+    title="Grant Permissions"
+    icon="shield-check"
+    href="/granting-macos-permissions"
+  >
+    Enable macOS Accessibility and Screen Recording for Proximate.
+  </Card>
+  <Card
+    title="Select Apps"
+    icon="layout-grid"
+    href="/selecting-apps"
+  >
+    Choose which apps Proximate watches for notifications.
+  </Card>
+  <Card
+    title="Advanced Integrations"
+    icon="terminal"
+    href="/advanced-integrations/overview"
+  >
+    Hook any CLI tool or script into Proximate's cursor alerts.
+  </Card>
+</CardGroup>

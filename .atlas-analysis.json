@@ -1,0 +1,69 @@
+{
+  "projectType": "saas",
+  "projectName": "Proximate",
+  "projectDescription": "Proximate is a macOS and Windows app that surfaces app notifications and custom alerts as contextual icons next to your mouse cursor, keeping you informed without losing focus.",
+  "theme": "almond",
+  "primaryColor": "#3177a6",
+  "lightColor": "#747474",
+  "darkColor": "#e2e3e3",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "granting-macos-permissions",
+              "selecting-apps"
+            ]
+          },
+          {
+            "group": "Advanced Integrations",
+            "pages": [
+              "advanced-integrations/overview",
+              "advanced-integrations/setup",
+              "advanced-integrations/claude-code-example",
+              "advanced-integrations/troubleshooting"
+            ]
+          },
+          {
+            "group": "Reference",
+            "pages": [
+              "reference/menu-bar-icons",
+              "reference/update-notifications"
+            ]
+          },
+          {
+            "group": "Billing",
+            "pages": [
+              "billing/manage-subscription"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Cursor-proximity notifications from monitored apps",
+    "App monitoring selection via Settings > Apps tab",
+    "Advanced Integrations (custom hooks) for CLI tools and scripts",
+    "Four hook types: Standard, Success, Warning, Error",
+    "Custom integration icons (library, initials, or uploaded image)",
+    "Automatic background updates",
+    "macOS menu bar and Windows taskbar integration",
+    "Rate limiting (10 signals/minute per integration)",
+    "Key rotation for exposed hook IDs",
+    "14-day free trial before paid subscription"
+  ],
+  "publicApiSurface": [
+    "proximate:// URL scheme (hook commands)",
+    "Standard hook command (open / start proximate://...)",
+    "Success hook command",
+    "Warning hook command",
+    "Error hook command",
+    "Rotate key action (regenerates hook IDs)",
+    "store.xpdynamics.com/billing (subscription management portal)"
+  ]
+}

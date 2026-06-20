@@ -1,0 +1,98 @@
+---
+title: "Set Up Proximate Cursor Alerts for Claude Code CLI"
+sidebarTitle: "Claude Code Example"
+description: "Wire Proximate Advanced Integrations into Claude Code CLI so a cursor badge appears whenever Claude finishes a task — no terminal-watching required."
+---
+
+Claude Code CLI is a natural fit for Proximate Advanced Integrations: you kick off a task, switch to something else, and then have no idea when Claude is done unless you keep glancing at the terminal. This guide shows you how to create an integration for Claude Code and configure it so a badge appears right next to your cursor the moment Claude finishes responding — no terminal-watching required.
+
+## Step 1: Create the Integration in Proximate
+
+<Steps>
+  <Step title="Open Proximate Settings">
+    With Proximate running, open the menu from the menu bar, dock, or taskbar, then select **Settings**.
+  </Step>
+
+  <Step title="Go to the Notifications tab">
+    In the sidebar, select the **Notifications** tab. Make sure the switch in the sidebar is enabled, then select **Advanced Integrations** on the far-right of the tab bar.
+  </Step>
+
+  <Step title="Add a new integration">
+    Click **Add New**.
+  </Step>
+
+  <Step title="Name the integration">
+    Enter a display name — for this example, **Claude Code CLI**.
+  </Step>
+
+  <Step title="Choose an icon">
+    Select the icon to use. Pick the **Claude Code CLI** option in the icon library, or choose any other icon you prefer.
+  </Step>
+
+  <Step title="Create the integration">
+    Click **Create**. Your new integration appears with four hook commands ready to copy.
+  </Step>
+</Steps>
+
+## Step 2: Wire the Integration into Claude Code
+
+Claude Code can run a shell command on its **Stop** event, which fires every time Claude finishes responding. You'll point that event at your Proximate Success hook so you get a green badge each time a task completes.
+
+<Steps>
+  <Step title="Copy your Success hook command">
+    On your integration card in Proximate, click the **Success** hook command (or its **Copy** button). The full command is now on your clipboard.
+  </Step>
+
+  <Step title="Open Claude Code's settings file">
+    Open Claude Code's settings file in your editor. To enable notifications for **all projects**, use the global settings file:
+
+    - **macOS / Linux:** `~/.claude/settings.json`
+    - **Windows:** `%APPDATA%\Claude\settings.json`
+
+    To limit notifications to a **single project**, use the `.claude/settings.json` file inside that project's folder instead.
+  </Step>
+
+  <Step title="Add the Stop hook">
+    Add a `Stop` hook that runs your Proximate command. If the file is empty, paste this entire block — then replace the example ID with your own ID from the copied command:
+
+    ```json ~/.claude/settings.json
+    {
+      "hooks": {
+        "Stop": [
+          {
+            "matcher": "",
+            "hooks": [
+              {
+                "type": "command",
+                "command": "open \"proximate://notify/YOUR_INTEGRATION_ID/success\""
+              }
+            ]
+          }
+        ]
+      }
+    }
+    ```
+
+    <Note>
+      Inside `settings.json`, the double quotes around the `proximate://` URL must be escaped as `\"`. The safest approach is to paste the block above as-is and then swap in your integration ID, rather than typing the URL by hand. If your settings file already has a `"hooks"` section, add `"Stop"` alongside the events already there — don't replace the existing section.
+    </Note>
+  </Step>
+
+  <Step title="Save and verify">
+    Save `settings.json`. Inside Claude Code, run the `/hooks` command to confirm your new Stop hook is listed.
+  </Step>
+
+  <Step title="Test end to end">
+    Ask Claude Code to do any small task. When it finishes, a green Claude Code badge should appear right next to your cursor. If it doesn't, see the [Troubleshooting guide](/advanced-integrations/troubleshooting).
+  </Step>
+</Steps>
+
+## What Happens Next
+
+Every time Claude Code completes a response, the Stop event fires, which runs your `open proximate://…` command, which tells Proximate to display the badge. You'll see the icon appear by your cursor wherever it happens to be on screen — no need to have the terminal visible or to keep an eye on it.
+
+If you want different signals for different outcomes (for example, a Warning badge when Claude produces a warning-level result), you can add additional hook types using the same pattern in the `hooks` array.
+
+<Tip>
+  You can create separate integrations for different projects and point each project's `.claude/settings.json` at its own hook command. That way you can tell at a glance which project is pinging you.
+</Tip>
